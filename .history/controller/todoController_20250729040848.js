@@ -1,0 +1,55 @@
+import Todo from "../models/todoSchema.js";
+
+//등록
+export const register = async (req, res) => {
+    //요청 데이터 가져오기
+   const {title , isChecked} = req.body;
+
+   //할일 데이터 생성
+   const todo = {
+    title : title,
+    isChecked : isChecked,
+   }
+
+   //할일 데이터 DB에 추가
+   try {
+    await Todo.create(todo);
+    res.status(201).json({message : "등록 완료!"});
+   } catch (error) {
+    console.error(`todoController.register : ${error}`);
+    res.status(500).json({message : "등록 실패!"});
+   }
+
+
+}
+
+//전체조회
+export const todoList = async (req, res) => {
+
+    //할일 데이터 조회
+    try {
+        const todoList = await Todo.find();
+     //조회 결과 반환
+    } catch (error) {
+        console.error(`todoController.todoList : ${error}`);
+        res.status(500).json({message : "조회 실패!"});
+    }
+    //조회 결과 반환
+    res.status(200).json({
+        message : "조회 완료!",
+        todoList : todoList,
+    });
+
+}
+
+export const todo = (req, res) => {
+
+}
+
+export const modify = (req, res) => {
+
+}
+
+export const remove = (req, res) => {
+   
+}
